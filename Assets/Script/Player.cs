@@ -2,9 +2,10 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
+
 public class Player : MonoBehaviour
 {
-    private float speed = 1.0f;
+    private float speed = 0.1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,12 +19,15 @@ public class Player : MonoBehaviour
         // WSキーで前後の移動
         var pos = transform.position;
         
-        if (Input.GetKeyDown(KeyCode.W)) {
+        if (Input.GetKey(KeyCode.W)) {
             pos.z -=speed;
         }
 
-        if (Input.GetKeyDown(KeyCode.S)){
+        if (Input.GetKey(KeyCode.S)){
             pos.z += speed;
         }
+
+        // 計算した座標で更新する
+        transform.position = pos;
     }
 }
